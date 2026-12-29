@@ -2,6 +2,8 @@
 
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/tiny-blocks/uuid/blob/main/LICENSE)
 
+Documentation: [tiny-blocks.github.io/uuid](https://tiny-blocks.github.io/uuid/)
+
 * [Overview](#overview)
 * [Installation](#installation)
 * [How to use](#how-to-use)
