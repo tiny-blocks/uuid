@@ -6,10 +6,10 @@
 * [Installation](#installation)
 * [How to use](#how-to-use)
     + [Generating](#generating)
-        - [UuidV7](#uuidv7)
         - [UuidV4](#uuidv4)
         - [UuidV5](#uuidv5)
         - [UuidV6](#uuidv6)
+        - [UuidV7](#uuidv7)
         - [UuidV8](#uuidv8)
     + [Reading](#reading)
         - [fromString and tryFromString](#fromstring-and-tryfromstring)
@@ -74,23 +74,14 @@ The short examples below use the same imports.
 
 | Type     | Made of                                     | Use it for                                     |
 |----------|---------------------------------------------|------------------------------------------------|
-| `UuidV7` | The current time and 62 random bits         | Primary keys, which sort by creation           |
 | `UuidV4` | 122 random bits                             | Identifiers that must not tell their moment    |
 | `UuidV5` | A digest of a name and a namespace          | The same identifier for the same input, always |
 | `UuidV6` | The time since 1582 and 61 random bits      | Systems that already store version 1           |
+| `UuidV7` | The current time and 62 random bits         | Primary keys, which sort by creation           |
 | `UuidV8` | 122 bits the application chooses            | A layout of your own                           |
 
 Versions 1, 2, and 3 are read by `AnyUuid` and never generated. RFC 9562 recommends version 7 in the place of version 1,
 and version 5 in the place of version 3.
-
-#### UuidV7
-
-Within one execution of PHP, such as a request or the whole life of a worker, each identifier is greater than the one
-before it, even when the clock of the machine moves backward.
-
-```php
-UuidV7::generate()->toString() < UuidV7::generate()->toString(); # true
-```
 
 #### UuidV4
 
@@ -117,6 +108,15 @@ Sorts by creation, as `UuidV7` does. RFC 9562 recommends `UuidV7` to the systems
 
 ```php
 UuidV6::generate()->toString() < UuidV6::generate()->toString(); # true
+```
+
+#### UuidV7
+
+Within one execution of PHP, such as a request or the whole life of a worker, each identifier is greater than the one
+before it, even when the clock of the machine moves backward.
+
+```php
+UuidV7::generate()->toString() < UuidV7::generate()->toString(); # true
 ```
 
 #### UuidV8
