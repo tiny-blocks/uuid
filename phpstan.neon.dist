@@ -1,0 +1,17 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    tmpDir: reports/phpstan
+    ignoreErrors:
+        # PHPDoc is prohibited inside tests/ per documentation rule; suppress missing iterable value-type on data providers.
+        - identifier: missingType.iterableValue
+          path: tests
+        # PHPDoc is prohibited inside src/Internal/ per architecture rule. PHP defines the arrays of the serialization methods.
+        - identifier: missingType.iterableValue
+          path: src/Internal/NativeSerialization.php
+        # The serialized value may be of any type. One that is not text is refused by the parameter type of fromString.
+        - identifier: argument.type
+          path: src/Internal/NativeSerialization.php
+    reportUnmatchedIgnoredErrors: true
