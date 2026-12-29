@@ -2,8 +2,6 @@
 
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/tiny-blocks/uuid/blob/main/LICENSE)
 
-Documentation: [tiny-blocks.github.io/uuid](https://tiny-blocks.github.io/uuid/)
-
 * [Overview](#overview)
 * [Installation](#installation)
 * [How to use](#how-to-use)
@@ -39,6 +37,8 @@ version, and `Uuid` is the contract they all share.
 They are `ValueObject` types of [tiny-blocks/value-object](https://github.com/tiny-blocks/value-object), and
 [tiny-blocks/mapper](https://github.com/tiny-blocks/mapper) reads and writes them as text. To read an identifier of any
 version, type the property as `AnyUuid`, because an interface such as `Uuid` does not say which type to create.
+
+Documentation: [tiny-blocks.github.io/uuid](https://tiny-blocks.github.io/uuid/)
 
 ## Installation
 
