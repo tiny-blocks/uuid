@@ -185,6 +185,13 @@ UuidV7::generate()->version()->value; # 7
 AnyUuid::nil()->version();            # null
 ```
 
+`isTimeOrdered()` tells whether the identifiers of a version sort by creation, which only versions 6 and 7 do.
+
+```php
+UuidV7::generate()->version()->isTimeOrdered(); # true
+UuidV4::generate()->version()->isTimeOrdered(); # false
+```
+
 ### Converting
 
 #### toString
