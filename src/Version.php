@@ -17,4 +17,20 @@ enum Version: int
     case V6 = 6;
     case V7 = 7;
     case V8 = 8;
+
+    /**
+     * Tells whether the identifiers of this version sort by the time they were created.
+     *
+     * <p>Version 1 carries the time as well, but starts with its lowest bits, so its identifiers do not sort by it.</p>
+     *
+     * @return bool True for versions 6 and 7.
+     */
+    public function isTimeOrdered(): bool
+    {
+        return match ($this) {
+            Version::V6,
+            Version::V7 => true,
+            default     => false
+        };
+    }
 }
