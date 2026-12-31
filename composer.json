@@ -31,6 +31,7 @@
         "php": "^8.5",
         "php-64bit": "^8.5",
         "tiny-blocks/mapper": "^3.6",
+        "tiny-blocks/time": "^2.13",
         "tiny-blocks/value-object": "^5.1"
     },
     "require-dev": {
