@@ -23,6 +23,7 @@ final class UuidV6Test extends TestCase
     protected function tearDown(): void
     {
         new ReflectionProperty(Timestamps::class, 'gregorian')->setValue(null, null);
+        ClockMock::release();
     }
 
     public function testGenerateThenCarriesTheCurrentTime(): void
@@ -115,6 +116,18 @@ final class UuidV6Test extends TestCase
 
         /** @When creating a UuidV6 from it */
         UuidV6::fromString(value: $value);
+    }
+
+    public function testGenerateWhenClockIsFrozenThenCarriesTheMicroseconds(): void
+    {
+        /** @Given a moment half a millisecond after 2022-02-22 19:22:22 UTC */
+        ClockMock::freezeAt(seconds: 1_645_557_742, microseconds: 500);
+
+        /** @When an identifier is generated */
+        $uuid = UuidV6::generate();
+
+        /** @Then its time is that moment, with the half millisecond */
+        self::assertSame('1ec9414c-232b-6e88', substr($uuid->toString(), 0, 18));
     }
 
     public function testGenerateWhenClockMovedBackwardThenKeepsTheAscendingOrder(): void

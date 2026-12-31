@@ -52,7 +52,10 @@
     "autoload-dev": {
         "psr-4": {
             "Test\\TinyBlocks\\Uuid\\": "tests/"
-        }
+        },
+        "files": [
+            "tests/Unit/Overrides/clock.php"
+        ]
     },
     "config": {
         "allow-plugins": {
